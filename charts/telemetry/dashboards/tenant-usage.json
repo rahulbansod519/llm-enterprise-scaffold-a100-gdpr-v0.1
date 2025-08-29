@@ -1,0 +1,23 @@
+{
+  "title": "Tenant Usage & Cost",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Tokens/sec by tenant",
+      "targets": [
+        {
+          "expr": "sum by(tenant) (rate(gateway_tokens_total[1m]))"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Requests by tenant",
+      "targets": [
+        {
+          "expr": "sum by(tenant) (rate(gateway_requests_total[5m]))"
+        }
+      ]
+    }
+  ]
+}

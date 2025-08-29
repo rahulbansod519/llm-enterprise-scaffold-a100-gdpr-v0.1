@@ -1,0 +1,39 @@
+image:
+  repository: ghcr.io/llm-enterprise/vllm
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  limits:
+    nvidia.com/gpu: 1
+    cpu: "8"
+    memory: "64Gi"
+  requests:
+    cpu: "4"
+    memory: "32Gi"
+
+models:
+  - name: mistral-7b-instruct
+    source: s3://models/mistral-7b
+    sha256: "<pin-hash>"
+
+runtime:
+  tensorParallel: 2
+  maxBatchTokens: 8192
+
+storage:
+  cache:
+    sizeGi: 1000
+    className: fast-ssd
+
+observability:
+  logLevel: info
+
+profiles:
+  selected: a100

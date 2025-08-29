@@ -1,0 +1,13 @@
+prometheus:
+  enabled: true
+alertmanager:
+  enabled: true
+grafana:
+  enabled: true
+dashboards:
+  - name: sre-overview
+    file: dashboards/sre-overview.json
+  - name: gpu-efficiency
+    file: dashboards/gpu-efficiency.json
+  - name: tenant-usage
+    file: dashboards/tenant-usage.json

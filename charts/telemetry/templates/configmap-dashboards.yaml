@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "telemetry.fullname" . }}-dashboards
+data:
+  sre-overview.json: |
+    {{- $.Files.Get "dashboards/sre-overview.json" | nindent 4 }}
+  gpu-efficiency.json: |
+    {{- $.Files.Get "dashboards/gpu-efficiency.json" | nindent 4 }}
+  tenant-usage.json: |
+    {{- $.Files.Get "dashboards/tenant-usage.json" | nindent 4 }}

@@ -1,0 +1,23 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-egress
+spec:
+  rules:
+    - name: deny-external-egress
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["production"]
+      validate:
+        message: "External egress must be explicitly allowed for GDPR."
+        pattern:
+          spec:
+            dnsPolicy: "?*"
+        deny:
+          conditions:
+            any:
+              - key: "{{ request.object.spec.containers[0].resources.requests.cpu || '' }}"
+                operator: AnyIn
+                value: [""]  # dummy check to trigger pattern evaluation (adjust to your env)

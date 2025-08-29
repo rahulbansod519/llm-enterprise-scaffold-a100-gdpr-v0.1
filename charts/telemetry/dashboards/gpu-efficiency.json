@@ -1,0 +1,23 @@
+{
+  "title": "GPU Efficiency",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "GPU Utilization",
+      "targets": [
+        {
+          "expr": "avg(nvidia_gpu_utilization)"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "VRAM Usage",
+      "targets": [
+        {
+          "expr": "avg(nvidia_gpu_memory_used_bytes)"
+        }
+      ]
+    }
+  ]
+}

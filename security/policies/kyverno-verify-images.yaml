@@ -1,0 +1,19 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-signed-images
+spec:
+  rules:
+    - name: verify-cosign
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment"]
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/llm-enterprise/*"
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/llm-enterprise"
+                    issuer: "https://token.actions.githubusercontent.com"

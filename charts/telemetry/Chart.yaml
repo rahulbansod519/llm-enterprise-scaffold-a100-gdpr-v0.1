@@ -1,0 +1,6 @@
+apiVersion: v2
+name: telemetry
+description: Observability stack (Prometheus + Alertmanager + Grafana dashboards)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

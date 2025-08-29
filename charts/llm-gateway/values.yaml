@@ -1,0 +1,48 @@
+image:
+  repository: ghcr.io/llm-enterprise/gateway
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  hosts: []
+  tls: []
+
+resources: {}
+
+auth:
+  mode: oidc   # oidc | apiKey | none
+  oidc:
+    issuer: https://auth.example.com/
+    audience: llm-enterprise
+  apiKeys:
+    enabled: false
+    keys: []   # ["name:key123"]
+
+quotas:
+  default:
+    rps: 20
+    rpm: 1200
+    tpm: 400000
+
+audit:
+  level: metadata  # includes request ids, tenant ids (no bodies)    # none|metadata|full
+
+redaction:
+  enabled: true
+  policy: gdpr-strict  # enforced by default   # Preconfigured GDPR pack
+
+routes:
+  - model: mistral-7b-instruct
+    backend: vllm://mistral-7b
+    maxContextTokens: 8192
+
+logging:
+  retentionDays: 30

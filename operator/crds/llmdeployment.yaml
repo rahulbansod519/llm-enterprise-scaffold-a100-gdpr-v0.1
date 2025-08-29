@@ -1,0 +1,62 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: llmdeployments.llm.enterprises
+spec:
+  group: llm.enterprises
+  scope: Namespaced
+  names:
+    kind: LLMDeployment
+    plural: llmdeployments
+    singular: llmdeployment
+    shortNames: ["llmd"]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                modelRef:
+                  type: object
+                  properties:
+                    name: { type: string }
+                    source: { type: string }
+                    sha256: { type: string }
+                runtime: { type: string }
+                replicas: { type: integer }
+                gpu:
+                  type: object
+                  properties:
+                    type: { type: string }
+                    count: { type: integer }
+                    mig: { type: boolean }
+                scaling:
+                  type: object
+                  properties:
+                    min: { type: integer }
+                    max: { type: integer }
+                    p95LatencyMs: { type: integer }
+                quota:
+                  type: object
+                  properties:
+                    maxTokensPerMinute: { type: integer }
+                    maxRequestsPerMinute: { type: integer }
+                security:
+                  type: object
+                  properties:
+                    redactionPolicy: { type: string }
+                    auditLevel: { type: string }
+                observability:
+                  type: object
+                  properties:
+                    scrape: { type: boolean }
+                    logLevel: { type: string }
+            status:
+              type: object
+              properties:
+                endpoint: { type: string }
